@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Developer ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --accent-primary: #64ffda;
+            --accent-secondary: #f48fb1;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text-main: #e0e0e0;
+            --text-dim: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        code, .tech-font {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* BACKGROUND */
+        .bg-glow {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1a1a2e, #0a0a0c);
+            z-index: -2;
+        }
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* SECTIONS */
+        section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            text-align: center;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .glass-card {
+            width: 100%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .avatar-gradient {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .cards-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .small-card h3 {
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+        }
+
+        /* TERMINAL */
+        .terminal {
+            width: 100%;
+            max-width: 600px;
+            background: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .terminal-header {
+            background: #333;
+            padding: 10px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .terminal-body {
+            padding: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        #typewriter {
+            font-size: 1.2rem;
+            color: var(--accent-secondary);
+            text-align: center;
+            min-height: 60px;
+        }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* ANIMATIONS */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s ease;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* 📱 MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 16px;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+
+            .glass-card {
+                padding: 24px;
+            }
+
+            .avatar-gradient {
+                width: 90px;
+                height: 90px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .terminal-body {
+                font-size: 0.85rem;
+                overflow-x: auto;
+            }
+
+            #typewriter {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+
+            footer {
+                font-size: 0.65rem;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+<canvas id="canvas"></canvas>
+
+<section class="hero">
+    <h1>
+        Hey [Su Su MA],<br>
+        <span style="font-size:0.8em;">This website exists only for you ❤️</span>
+    </h1>
+    <p class="tech-font" style="color: var(--accent-primary);">
+        git commit -m "First Effort"
+    </p>
+</section>
+
+<section class="hidden">
+    <div class="avatar-gradient"></div>
+    <div class="glass-card">
+        <h2>A CS Student with a Creative Mind</h2>
+        <p style="color:var(--text-dim); line-height:1.8; margin-top:10px;">
+            Computer Science is about logic, patience, and learning step by step.
+            Choosing this path itself reflects curiosity and strength.
+        </p>
+    </div>
+</section>
+
+<section class="hidden">
+    <h2 style="margin-bottom:40px;">Why This Page Exists</h2>
+    <div class="cards-grid">
+        <div class="glass-card small-card">
+            <h3>Effort</h3>
+            <p>This page is written line by line, intentionally.</p>
+        </div>
+        <div class="glass-card small-card">
+            <h3>Respect</h3>
+            <p>Because good things deserve clarity, not exaggeration.</p>
+        </div>
+        <div class="glass-card small-card">
+            <h3>Curiosity</h3>
+            <p>Sometimes curiosity builds beautiful things.</p>
+        </div>
+    </div>
+</section>
+
+<section class="hidden">
+    <div class="terminal">
+        <div class="terminal-header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+        </div>
+        <div class="terminal-body tech-font">
+            while (learning) { <br>
+            &nbsp;&nbsp;effort++; <br>
+            &nbsp;&nbsp;respect++; <br>
+            } <br>
+            <span style="color:#6a9955;">// Some things are written once, but mean a lot.</span>
+        </div>
+    </div>
+</section>
+
+<section class="hidden">
+    <div id="typewriter" class="tech-font"></div>
+    <p style="margin-top:20px; font-weight:300;">
+        Hosted carefully, just for one person.
+    </p>
+</section>
+
+<footer>
+    DEPLOYED • 2026 • STATUS: SINCERE
+</footer>
+
+<script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let particles = Array.from({length:50}, () => ({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2+1,
+        dx:(Math.random()-0.5)*0.5,
+        dy:(Math.random()-0.5)*0.5
+    }));
+
+    function animate(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        particles.forEach(p=>{
+            ctx.beginPath();
+            ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+            ctx.fillStyle="rgba(100,255,218,0.2)";
+            ctx.fill();
+            p.x+=p.dx;
+            p.y+=p.dy;
+            if(p.x<0||p.x>canvas.width) p.dx*=-1;
+            if(p.y<0||p.y>canvas.height) p.dy*=-1;
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    const observer = new IntersectionObserver(entries=>{
+        entries.forEach(e=>e.isIntersecting && e.target.classList.add("show"));
+    },{threshold:0.2});
+    document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+
+    const msg = "Effort feels more honest than words.";
+    let i=0;
+    function type(){
+        if(i<msg.length){
+            document.getElementById("typewriter").innerHTML+=msg.charAt(i++);
+            setTimeout(type,70);
+        }
+    }
+    observer.observe(document.querySelector("#typewriter"));
+    setTimeout(type,1500);
+</script>
+
+</body>
+</html>
+git commit -m "Initial commit - website for her"
